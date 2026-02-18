@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a5f3b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Crickers" />
+    <meta name="description" content="Crickers admin console — set up teams and start the match." />
+    <title>Crickers — Admin</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <p class="eyebrow">Admin Console</p>
+            <h1>Crickers Admin</h1>
+            <p class="subtext">Set up teams, add players, and start the match.</p>
+            <nav class="hero-nav">
+                <a href="/scoreboard">📊 Scoreboard</a>
+                <a href="/admin" class="active">⚙️ Admin</a>
+                <a href="/scoring">🏏 Scoring</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="grid">
+        <section class="panel">
+            <h2>Match Setup</h2>
+            <form id="setup-form" class="stack">
+                <label class="field">
+                    <span>Team A</span>
+                    <input id="team-home-input" type="text" name="team_home" placeholder="Team A" required />
+                </label>
+                <label class="field">
+                    <span>Team B</span>
+                    <input id="team-away-input" type="text" name="team_away" placeholder="Team B" required />
+                </label>
+
+                <div class="players-section">
+                    <div class="players-head">
+                        <span>Team A Players</span>
+                        <button type="button" id="add-home-player" class="ghost">Add Player</button>
+                    </div>
+                    <div id="players-home-list" class="players-list">
+                        <div class="player-row">
+                            <input type="text" placeholder="Player name" data-player="true" />
+                            <button type="button" class="ghost" data-remove-player="true">Remove</button>
+                        </div>
+                        <div class="player-row">
+                            <input type="text" placeholder="Player name" data-player="true" />
+                            <button type="button" class="ghost" data-remove-player="true">Remove</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="players-section">
+                    <div class="players-head">
+                        <span>Team B Players</span>
+                        <button type="button" id="add-away-player" class="ghost">Add Player</button>
+                    </div>
+                    <div id="players-away-list" class="players-list">
+                        <div class="player-row">
+                            <input type="text" placeholder="Player name" data-player="true" />
+                            <button type="button" class="ghost" data-remove-player="true">Remove</button>
+                        </div>
+                        <div class="player-row">
+                            <input type="text" placeholder="Player name" data-player="true" />
+                            <button type="button" class="ghost" data-remove-player="true">Remove</button>
+                        </div>
+                    </div>
+                </div>
+
+                <label class="field">
+                    <span>Batting Team</span>
+                    <select name="batting_team" id="batting-team-select" required>
+                        <option value="home">Team A</option>
+                        <option value="away">Team B</option>
+                    </select>
+                </label>
+                <div class="inline">
+                    <button type="submit" id="start-match" class="primary">Start Match</button>
+                    <button type="button" id="update-rosters" class="ghost">Update Teams</button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <script src="/static/admin.js"></script>
+</body>
+
+</html>

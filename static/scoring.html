@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a5f3b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Crickers" />
+    <meta name="description" content="Crickers live scoring console — record runs, wickets and overs in real time." />
+    <title>Crickers — Scoring</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <p class="eyebrow">Live Scoring Console</p>
+            <h1>Crickers Scoring</h1>
+            <p class="subtext">Select batter &amp; bowler, then tap to record each ball.</p>
+            <nav class="hero-nav">
+                <a href="/scoreboard">📊 Scoreboard</a>
+                <a href="/admin">⚙️ Admin</a>
+                <a href="/scoring" class="active">🏏 Scoring</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="grid">
+        <section class="panel scoreboard wide">
+            <div class="score-main">
+                <div>
+                    <p class="label">Batting</p>
+                    <h2 id="batting-team-name">Waiting...</h2>
+                </div>
+                <div>
+                    <p class="label">Score</p>
+                    <p class="score" id="score">0/0</p>
+                </div>
+                <div>
+                    <p class="label">Overs</p>
+                    <p class="score" id="overs">0.0</p>
+                </div>
+            </div>
+            <div class="current-players">
+                <div>
+                    <p class="label">Striker</p>
+                    <p class="score" id="striker-name">-</p>
+                    <p class="mini" id="striker-stats">0 (0)</p>
+                </div>
+                <div>
+                    <p class="label">Non-Striker</p>
+                    <p class="score" id="non-striker-name">-</p>
+                    <p class="mini" id="non-striker-stats">0 (0)</p>
+                </div>
+            </div>
+            <p id="last-event" class="last-event">Match not started yet.</p>
+        </section>
+
+        <section class="panel">
+            <h2>Batting Card</h2>
+            <ul id="batters-list" class="batters"></ul>
+        </section>
+
+        <section class="panel">
+            <h2>Current Bowler</h2>
+            <div class="bowler-card">
+                <div>
+                    <p class="label">Bowler</p>
+                    <p class="score" id="bowler-name">-</p>
+                </div>
+                <div>
+                    <p class="label">Figures</p>
+                    <p class="score" id="bowler-figures">0-0 (0.0)</p>
+                </div>
+            </div>
+            <div class="over-dots" id="over-dots"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Runs Per Ball</h2>
+            <div class="button-grid" id="scoring-buttons">
+                <button type="button" data-run="0" data-ball="true">Dot Ball</button>
+                <button type="button" data-run="1" data-ball="true">1 Run</button>
+                <button type="button" data-run="2" data-ball="true">2 Runs</button>
+                <button type="button" data-run="3" data-ball="true">3 Runs</button>
+                <button type="button" data-run="4" data-ball="true">Four</button>
+                <button type="button" data-run="6" data-ball="true">Six</button>
+                <button type="button" data-run="1" data-ball="true">Wide +1</button>
+                <button type="button" data-run="1" data-ball="true">No Ball +1</button>
+                <button type="button" data-wicket="true" data-ball="true" class="danger">
+                    Wicket
+                </button>
+            </div>
+            <div class="inline">
+                <button type="button" id="switch-batting">Switch Batting Team</button>
+                <button type="button" id="rematch-match" class="ghost" disabled>Rematch</button>
+                <button type="button" id="reset-match" class="ghost">Reset Match</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="player-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-card">
+            <h2>Pick Opening Players</h2>
+            <p class="subtext">Select two batters from the batting team and one bowler from the fielding team.</p>
+            <div class="stack">
+                <label class="field">
+                    <span>Striker</span>
+                    <select id="striker-select">
+                        <option value="">Select striker</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Non-Striker</span>
+                    <select id="non-striker-select">
+                        <option value="">Select non-striker</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Bowler</span>
+                    <select id="bowler-select">
+                        <option value="">Select bowler</option>
+                    </select>
+                </label>
+                <button type="button" id="set-players" class="primary" disabled>
+                    Start Scoring
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="rematch-modal" class="modal">
+        <div class="modal-backdrop" data-rematch-close="true"></div>
+        <div class="modal-card">
+            <h2 id="rematch-title">Start Rematch</h2>
+            <p id="rematch-subtext" class="subtext">Choose the batting team for the rematch.</p>
+            <div class="stack">
+                <label class="field">
+                    <span>Batting Team</span>
+                    <select id="rematch-batting-select"></select>
+                </label>
+                <div class="inline">
+                    <button type="button" id="rematch-confirm" class="primary">Start Rematch</button>
+                    <button type="button" id="rematch-cancel" class="ghost">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/scoring.js"></script>
+</body>
+
+</html>

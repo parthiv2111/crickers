@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a5f3b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Crickers" />
+    <meta name="description" content="Real-time cricket scoreboard with live WebSocket updates." />
+    <title>Crickers — Live Scoreboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <p class="eyebrow">Live Match</p>
+            <h1>Crickers Scoreboard</h1>
+            <p class="subtext">Real-time updates from the scoring desk.</p>
+            <nav class="hero-nav">
+                <a href="/scoreboard" class="active">📊 Scoreboard</a>
+                <a href="/admin">⚙️ Admin</a>
+                <a href="/scoring">🏏 Scoring</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="grid">
+        <section class="panel scoreboard wide">
+            <div class="score-main">
+                <div>
+                    <p class="label">Batting</p>
+                    <h2 id="batting-team">Waiting...</h2>
+                </div>
+                <div>
+                    <p class="label">Score</p>
+                    <p class="score" id="score">0/0</p>
+                </div>
+                <div>
+                    <p class="label">Overs</p>
+                    <p class="score" id="overs">0.0</p>
+                </div>
+            </div>
+            <div class="current-players">
+                <div>
+                    <p class="label">Striker</p>
+                    <p class="score" id="striker-name">-</p>
+                    <p class="mini" id="striker-stats">0 (0)</p>
+                </div>
+                <div>
+                    <p class="label">Non-Striker</p>
+                    <p class="score" id="non-striker-name">-</p>
+                    <p class="mini" id="non-striker-stats">0 (0)</p>
+                </div>
+            </div>
+            <p id="last-event" class="last-event">Match not started yet.</p>
+            <p class="status-line">Connection: <span id="conn-status">Connecting...</span></p>
+        </section>
+
+        <section class="panel">
+            <h2>Batting Card</h2>
+            <ul id="batters-list" class="batters"></ul>
+        </section>
+
+        <section class="panel">
+            <h2>Current Bowler</h2>
+            <div class="bowler-card">
+                <div>
+                    <p class="label">Bowler</p>
+                    <p class="score" id="bowler-name">-</p>
+                </div>
+                <div>
+                    <p class="label">Figures</p>
+                    <p class="score" id="bowler-figures">0-0 (0.0)</p>
+                </div>
+            </div>
+            <div class="over-dots" id="over-dots"></div>
+        </section>
+    </main>
+
+    <script src="/static/scoreboard.js"></script>
+</body>
+
+</html>

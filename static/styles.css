@@ -1,0 +1,1044 @@
+/* ============================================================
+   CRICKERS — Mobile-First Design System
+   Base styles target phones (≤ 480px).
+   Tablet overrides at 600px, Desktop at 900px+.
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700;800&family=Orbitron:wght@700;900&display=swap");
+
+/* ── Design Tokens ─────────────────────────────────────────── */
+:root {
+    /* Cricket palette */
+    --field-green: #1a5f3b;
+    --grass-green: #2d7a4f;
+    --bright-green: #3fb573;
+    --neon-green: #4ade80;
+    --cricket-gold: #fbbf24;
+    --cricket-orange: #fb923c;
+    --stadium-blue: #3b82f6;
+    --danger-red: #ef4444;
+
+    /* Text */
+    --ink: #0f172a;
+    --ink-light: #1e293b;
+    --muted: #64748b;
+    --muted-light: #94a3b8;
+
+    /* Surfaces */
+    --panel-light: rgba(255, 255, 255, 0.96);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(26, 95, 59, 0.10);
+    --shadow-md: 0 6px 20px rgba(26, 95, 59, 0.15);
+    --shadow-lg: 0 16px 40px rgba(26, 95, 59, 0.25);
+    --glow-green: 0 0 20px rgba(74, 222, 128, 0.55);
+
+    /* Touch targets — Apple HIG minimum is 44 px */
+    --tap-min: 48px;
+
+    /* Safe areas for notched / gesture-bar phones */
+    --sat: env(safe-area-inset-top, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+}
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    /* remove grey flash on tap */
+}
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+@keyframes gradientShift {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes floatUp {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.82);
+        opacity: 0;
+    }
+
+    55% {
+        transform: scale(1.04);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -800px 0;
+    }
+
+    100% {
+        background-position: 800px 0;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* ── Body / Page Shell ─────────────────────────────────────── */
+html {
+    /* Prevent font-size inflation on iOS */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background:
+        linear-gradient(135deg,
+            #1a5f3b 0%,
+            #2d7a4f 25%,
+            #1e6f47 50%,
+            #2d7a4f 75%,
+            #1a5f3b 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 18s ease infinite;
+    min-height: 100vh;
+    min-height: 100dvh;
+    /* dynamic viewport on mobile browsers */
+    position: relative;
+    overflow-x: hidden;
+    /* Respect bottom gesture bar */
+    padding-bottom: var(--sab);
+}
+
+/* Subtle grid overlay — field lines */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(90deg,
+            transparent, transparent 49px,
+            rgba(255, 255, 255, 0.025) 49px,
+            rgba(255, 255, 255, 0.025) 50px),
+        repeating-linear-gradient(0deg,
+            transparent, transparent 49px,
+            rgba(255, 255, 255, 0.025) 49px,
+            rgba(255, 255, 255, 0.025) 50px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Floating bat — decorative, hidden on tiny screens */
+body::after {
+    content: '🏏';
+    position: fixed;
+    top: 15%;
+    right: 6%;
+    font-size: 48px;
+    opacity: 0.07;
+    animation: floatUp 7s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── Hero / App Bar ────────────────────────────────────────── */
+.hero {
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(135deg,
+            rgba(26, 95, 59, 0.97) 0%,
+            rgba(45, 122, 79, 0.93) 60%,
+            rgba(30, 111, 71, 0.97) 100%);
+    /* Account for status bar on notched phones */
+    padding: calc(var(--sat) + 20px) 20px 20px;
+    box-shadow: var(--shadow-lg);
+    border-bottom: 3px solid var(--cricket-gold);
+}
+
+/* Shimmer sweep across header */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg,
+            transparent 0%,
+            rgba(74, 222, 128, 0.09) 50%,
+            transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 4s infinite;
+    pointer-events: none;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Live badge */
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--cricket-gold);
+    padding: 4px 10px;
+    background: rgba(251, 191, 36, 0.15);
+    border-radius: 20px;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    margin-bottom: 8px;
+}
+
+/* Live pulse dot */
+.eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cricket-gold);
+    animation: pulse 1.5s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+h1 {
+    font-family: "Bebas Neue", "Impact", sans-serif;
+    font-size: clamp(30px, 9vw, 52px);
+    letter-spacing: 0.06em;
+    color: #fff;
+    text-shadow:
+        2px 2px 4px rgba(0, 0, 0, 0.35),
+        0 0 18px rgba(74, 222, 128, 0.28);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 6px;
+}
+
+.subtext {
+    color: rgba(255, 255, 255, 0.80);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* Nav links row (page switcher) */
+.hero-nav {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.hero-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: background 0.2s, color 0.2s;
+}
+
+.hero-nav a:hover,
+.hero-nav a.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+/* ── Main Grid ─────────────────────────────────────────────── */
+.grid {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 12px calc(16px + var(--sab));
+    display: grid;
+    gap: 14px;
+    /* Single column on mobile */
+    grid-template-columns: 1fr;
+}
+
+/* ── Panel / Card ──────────────────────────────────────────── */
+.panel {
+    background: var(--panel-light);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 20px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.25s ease;
+}
+
+/* Coloured top accent bar — always visible on mobile (no hover) */
+.panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg,
+            var(--bright-green),
+            var(--neon-green),
+            var(--cricket-gold));
+}
+
+.panel.wide {
+    grid-column: 1 / -1;
+}
+
+.panel h2 {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+    color: var(--field-green);
+    margin-bottom: 16px;
+    font-weight: 400;
+}
+
+/* ── Form Controls ─────────────────────────────────────────── */
+.stack {
+    display: grid;
+    gap: 14px;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+}
+
+.field span,
+.field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.field input,
+.field textarea,
+.field select {
+    font: inherit;
+    font-size: 16px;
+    /* ≥16px prevents iOS zoom on focus */
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 2px solid rgba(45, 122, 79, 0.22);
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+    /* Minimum touch height */
+    min-height: var(--tap-min);
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 38px;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    outline: none;
+    border-color: var(--bright-green);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(63, 181, 115, 0.15);
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 0 18px;
+    /* Minimum tap height */
+    min-height: var(--tap-min);
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--grass-green), var(--bright-green));
+    color: #fff;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s;
+    /* Prevent text selection on rapid taps */
+    user-select: none;
+    -webkit-user-select: none;
+    letter-spacing: 0.02em;
+}
+
+/* Ripple layer */
+button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0);
+    transition: background 0.3s ease;
+}
+
+button:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+}
+
+button:active::after {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.primary {
+    background: linear-gradient(135deg, var(--stadium-blue), #60a5fa);
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+}
+
+.ghost {
+    background: transparent;
+    border: 2px solid var(--grass-green);
+    color: var(--field-green);
+}
+
+.ghost:active {
+    background: rgba(45, 122, 79, 0.1);
+}
+
+.danger {
+    background: linear-gradient(135deg, var(--danger-red), #f87171);
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.30);
+}
+
+button:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Scoring button grid — 3 columns on mobile */
+.button-grid {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 16px;
+}
+
+.inline {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.inline button {
+    flex: 1 1 auto;
+    min-width: 120px;
+}
+
+/* ── Status / Misc ─────────────────────────────────────────── */
+.state p {
+    margin: 6px 0;
+}
+
+.status-line {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(45, 122, 79, 0.14);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#conn-status {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    background: rgba(74, 222, 128, 0.14);
+    color: #16a34a;
+}
+
+/* ── Scoreboard Hero Card ──────────────────────────────────── */
+.scoreboard .score-main {
+    display: grid;
+    /* 3 equal columns even on mobile — numbers are short */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 16px 14px;
+    background: linear-gradient(135deg,
+            rgba(26, 95, 59, 0.06),
+            rgba(63, 181, 115, 0.09));
+    border-radius: 16px;
+    margin-bottom: 16px;
+    border: 2px solid rgba(63, 181, 115, 0.22);
+}
+
+.current-players {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 14px;
+    background: rgba(251, 191, 36, 0.06);
+    border-radius: 14px;
+    border: 1px solid rgba(251, 191, 36, 0.18);
+    margin-top: 14px;
+}
+
+.label {
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--muted-light);
+    font-weight: 700;
+    margin-bottom: 2px;
+    display: block;
+}
+
+/* Big score numbers — Orbitron for digital feel */
+.score {
+    font-family: "Orbitron", monospace;
+    font-weight: 900;
+    font-size: clamp(24px, 6vw, 44px);
+    line-height: 1.1;
+    margin-top: 4px;
+    background: linear-gradient(135deg, var(--field-green), var(--bright-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: popIn 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mini {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+/* Last event banner */
+.last-event {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-light);
+    padding: 12px 14px;
+    background: linear-gradient(135deg,
+            rgba(251, 191, 36, 0.14),
+            rgba(251, 146, 60, 0.08));
+    border-radius: 12px;
+    border-left: 4px solid var(--cricket-gold);
+    margin-top: 14px;
+    line-height: 1.4;
+}
+
+/* ── Team Roster ───────────────────────────────────────────── */
+.teams {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.players {
+    list-style: none;
+    margin: 10px 0 0;
+}
+
+.players li {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(45, 122, 79, 0.09);
+    font-size: 14px;
+    color: var(--ink-light);
+    border-radius: 6px;
+    transition: background 0.18s;
+}
+
+/* ── Batting Card Rows ─────────────────────────────────────── */
+.batters {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+
+.batters-row {
+    display: grid;
+    /* Name | Runs | Status — readable on narrow screens */
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+    padding: 14px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 2px solid rgba(45, 122, 79, 0.14);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.batters-row.out {
+    opacity: 0.48;
+    background: rgba(239, 68, 68, 0.05);
+    border-color: rgba(239, 68, 68, 0.18);
+}
+
+.batters-row.strike {
+    border-color: var(--cricket-gold);
+    background: linear-gradient(135deg,
+            rgba(251, 191, 36, 0.14),
+            rgba(255, 255, 255, 0.92));
+    box-shadow: 0 6px 20px rgba(251, 191, 36, 0.28);
+}
+
+.batter-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.batter-meta {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.batter-status {
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--field-green);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ── Bowler Card ───────────────────────────────────────────── */
+.bowler-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 14px;
+    background: linear-gradient(135deg,
+            rgba(59, 130, 246, 0.05),
+            rgba(96, 165, 250, 0.08));
+    border-radius: 14px;
+    border: 2px solid rgba(59, 130, 246, 0.18);
+}
+
+/* ── Over Ball Chips ───────────────────────────────────────── */
+.over-dots {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 12px;
+    background: rgba(248, 250, 252, 0.6);
+    border-radius: 10px;
+}
+
+/* Base chip — all ball types share this */
+.dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: popIn 0.3s ease;
+    flex-shrink: 0;
+}
+
+/* Empty slot — dashed placeholder */
+.dot--empty {
+    background: transparent;
+    border: 2px dashed rgba(148, 163, 184, 0.5);
+    animation: none;
+}
+
+/* Dot ball — grey */
+.dot--dot {
+    background: #e2e8f0;
+    color: #64748b;
+    border: 2px solid #cbd5e1;
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* 1, 2, 3 runs — white on green */
+.dot--runs {
+    background: linear-gradient(135deg, var(--grass-green), var(--bright-green));
+    color: #fff;
+    border: 2px solid var(--field-green);
+    box-shadow: 0 2px 8px rgba(45, 122, 79, 0.3);
+}
+
+/* Four — blue */
+.dot--four {
+    background: linear-gradient(135deg, #2563eb, #60a5fa);
+    color: #fff;
+    border: 2px solid #1d4ed8;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+}
+
+/* Six — gold, bigger feel */
+.dot--six {
+    background: linear-gradient(135deg, #d97706, var(--cricket-gold));
+    color: #fff;
+    border: 2px solid #b45309;
+    box-shadow: 0 2px 10px rgba(217, 119, 6, 0.5);
+    font-size: 13px;
+}
+
+/* Wicket — red */
+.dot--wicket {
+    background: linear-gradient(135deg, #b91c1c, var(--danger-red));
+    color: #fff;
+    border: 2px solid #991b1b;
+    box-shadow: 0 2px 10px rgba(185, 28, 28, 0.45);
+    font-size: 13px;
+}
+
+/* Wide — orange */
+.dot--wide {
+    background: linear-gradient(135deg, #c2410c, var(--cricket-orange));
+    color: #fff;
+    border: 2px solid #9a3412;
+    font-size: 10px;
+    box-shadow: 0 2px 8px rgba(194, 65, 12, 0.35);
+}
+
+/* No-ball — purple */
+.dot--noball {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
+    color: #fff;
+    border: 2px solid #6d28d9;
+    font-size: 10px;
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.35);
+}
+
+/* ── Modal ─────────────────────────────────────────────────── */
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: flex-end;
+    /* sheet slides up from bottom on mobile */
+    justify-content: center;
+    padding: 0;
+    z-index: 200;
+}
+
+.modal.is-open {
+    display: flex;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-card {
+    position: relative;
+    background: var(--panel-light);
+    border-radius: 24px 24px 0 0;
+    /* bottom sheet style */
+    padding: 24px 20px calc(20px + var(--sab));
+    width: 100%;
+    max-width: 560px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    box-shadow: 0 -8px 40px rgba(26, 95, 59, 0.35);
+    border-top: 2px solid rgba(255, 255, 255, 0.3);
+    animation: popIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Drag handle */
+.modal-card::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--muted-light);
+    margin: 0 auto 18px;
+}
+
+.modal-card h2 {
+    font-size: 22px;
+    color: var(--field-green);
+    margin-bottom: 6px;
+}
+
+/* ── Player Management ─────────────────────────────────────── */
+.players-section {
+    display: grid;
+    gap: 10px;
+}
+
+.players-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-light);
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(45, 122, 79, 0.14);
+}
+
+.players-list {
+    display: grid;
+    gap: 10px;
+}
+
+.player-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.player-row input {
+    flex: 1;
+    font: inherit;
+    font-size: 16px;
+    /* prevent iOS zoom */
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid rgba(45, 122, 79, 0.20);
+    background: rgba(255, 255, 255, 0.85);
+    min-height: var(--tap-min);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.player-row input:focus {
+    outline: none;
+    border-color: var(--bright-green);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(63, 181, 115, 0.14);
+}
+
+/* ── Tablet (≥ 600px) ──────────────────────────────────────── */
+@media (min-width: 600px) {
+    .hero {
+        padding: calc(var(--sat) + 28px) 28px 28px;
+    }
+
+    .grid {
+        padding: 20px 20px calc(20px + var(--sab));
+        gap: 18px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .panel {
+        padding: 22px 20px;
+    }
+
+    .panel h2 {
+        font-size: 22px;
+    }
+
+    .button-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .teams {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .modal {
+        align-items: center;
+        padding: 24px;
+    }
+
+    .modal-card {
+        border-radius: 24px;
+        padding: 28px 28px;
+        max-height: 85vh;
+    }
+
+    .modal-card::before {
+        display: none;
+    }
+
+    .scoreboard .score-main {
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .current-players {
+        padding: 18px;
+        gap: 16px;
+    }
+}
+
+/* ── Desktop (≥ 900px) ─────────────────────────────────────── */
+@media (min-width: 900px) {
+    .hero {
+        padding: calc(var(--sat) + 40px) 40px 36px;
+    }
+
+    .grid {
+        padding: 28px 32px calc(28px + var(--sab));
+        gap: 22px;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .panel {
+        padding: 26px 24px;
+        transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    /* Hover lift only on pointer devices */
+    @media (hover: hover) {
+        .panel:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(45, 122, 79, 0.38);
+        }
+
+        .primary:hover {
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.48);
+        }
+
+        .danger:hover {
+            box-shadow: 0 8px 24px rgba(239, 68, 68, 0.48);
+        }
+
+        .ghost:hover {
+            background: rgba(45, 122, 79, 0.08);
+        }
+
+        .players li:hover {
+            background: rgba(45, 122, 79, 0.05);
+        }
+
+        .batters-row:hover {
+            border-color: var(--bright-green);
+            box-shadow: var(--shadow-sm);
+        }
+    }
+
+    .button-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+
+    h1 {
+        font-size: clamp(36px, 4vw, 56px);
+    }
+
+    .score {
+        font-size: clamp(32px, 4vw, 50px);
+    }
+
+    .scoreboard .score-main {
+        padding: 24px;
+        gap: 24px;
+    }
+
+    .current-players {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .last-event {
+        font-size: 16px;
+    }
+
+    .batters-row {
+        padding: 16px 18px;
+    }
+}
+
+/* ── Landscape phone (short viewport) ─────────────────────── */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        padding-top: calc(var(--sat) + 12px);
+        padding-bottom: 12px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .subtext {
+        display: none;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding-top: 12px;
+    }
+}
+
+/* ── Accessibility ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
